@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Us — IKU Roverium</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="container" style="max-width: 650px; padding-top: 2.5rem;">
+    <h1>Join IKU Roverium</h1>
+    <p style="color: var(--muted); margin-bottom: 1.5rem;">
+      Fill out the form below to apply for one of our engineering or operations subteams.
+    </p>
+
+    <div id="form-alert" class="alert"></div>
+
+    <form id="join-form" class="card">
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input id="full_name" required placeholder="Jane Doe" />
+      </div>
+      <div class="form-group">
+        <label for="email">University Email</label>
+        <input id="email" type="email" required placeholder="student@stu.iku.edu.tr" />
+      </div>
+      <div class="form-group">
+        <label for="department">Department &amp; Year</label>
+        <input id="department" required placeholder="Computer Engineering, 2nd Year" />
+      </div>
+      <div class="form-group">
+        <label for="subteam">Preferred Subteam</label>
+        <select id="subteam" required>
+          <option value="mechanical">Mechanical</option>
+          <option value="electronics">Electronics</option>
+          <option value="software">Software</option>
+          <option value="science">Science</option>
+          <option value="business">Business &amp; PR</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="motivation">Why do you want to join?</label>
+        <textarea id="motivation" required placeholder="Tell us about your skills and interest..."></textarea>
+      </div>
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script type="module" src="/js/pages/join.js"></script>
+</body>
+</html>

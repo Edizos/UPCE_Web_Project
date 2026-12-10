@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — IKU Roverium</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="container" style="padding-top: 2rem;">
+    <h1>Admin Dashboard</h1>
+
+    <!-- 1. Üyelik Başvuruları -->
+    <section>
+      <h2>Membership Applications</h2>
+      <div class="grid" id="applications-list"></div>
+    </section>
+
+    <!-- 2. Sponsorluk Talepleri -->
+    <section>
+      <h2>Sponsorship &amp; Contact Inquiries</h2>
+      <div class="grid" id="inquiries-list"></div>
+    </section>
+
+    <!-- 3. Yeni Blog Yazısı -->
+    <section>
+      <h2>Manage News &amp; Blog</h2>
+      <form id="post-form" class="card" style="max-width: 600px; margin-bottom: 1.5rem;">
+        <div class="form-group">
+          <label for="post-title">Title</label>
+          <input id="post-title" required />
+        </div>
+        <div class="form-group">
+          <label for="post-category">Category</label>
+          <select id="post-category">
+            <option value="news">News</option>
+            <option value="blog">Blog</option>
+            <option value="erc">ERC Update</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="post-content">Content</label>
+          <textarea id="post-content" required></textarea>
+        </div>
+        <button type="submit" class="btn">Publish Post</button>
+      </form>
+      <div class="grid" id="admin-posts-list"></div>
+    </section>
+
+    <!-- 4. Yeni Sponsor -->
+    <section>
+      <h2>Manage Sponsors</h2>
+      <form id="sponsor-form" class="card" style="max-width: 600px; margin-bottom: 1.5rem;">
+        <div class="form-group">
+          <label for="sponsor-name">Sponsor Name</label>
+          <input id="sponsor-name" required />
+        </div>
+        <div class="form-group">
+          <label for="sponsor-tier">Tier</label>
+          <select id="sponsor-tier">
+            <option value="platinum">Platinum</option>
+            <option value="gold">Gold</option>
+            <option value="silver">Silver</option>
+            <option value="supporter">Supporter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="sponsor-url">Website URL</label>
+          <input id="sponsor-url" type="url" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="sponsor-desc">Description</label>
+          <input id="sponsor-desc" />
+        </div>
+        <button type="submit" class="btn">Add Sponsor</button>
+      </form>
+      <div class="grid" id="admin-sponsors-list"></div>
+    </section>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsors — IKU Roverium</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="container" style="padding-top: 2.5rem;">
+    <h1>Our Sponsors &amp; Supporters</h1>
+    <p style="color: var(--muted); margin-bottom: 1.5rem;">
+      Organizations and individuals helping us reach the European Rover Challenge.
+    </p>
+
+    <div class="grid" id="sponsors-grid" style="margin-bottom: 3rem;"></div>
+
+    <section style="max-width: 650px;">
+      <h2>Become a Sponsor or Donor</h2>
+      <div id="inquiry-alert" class="alert"></div>
+
+      <form id="inquiry-form" class="card">
+        <div class="form-group">
+          <label for="organization_name">Organization / Company (Optional)</label>
+          <input id="organization_name" placeholder="Acme Robotics" />
+        </div>
+        <div class="form-group">
+          <label for="contact_name">Contact Name</label>
+          <input id="contact_name" required placeholder="John Smith" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="contact@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="inquiry_type">Support Type</label>
+          <select id="inquiry_type">
+            <option value="sponsorship">Corporate Sponsorship</option>
+            <option value="donation">Individual Donation</option>
+            <option value="general">General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" required placeholder="How would you like to support the team?"></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="app-footer"></footer>
+  <script type="module" src="/js/pages/sponsors.js"></script>
+</body>
+</html>
