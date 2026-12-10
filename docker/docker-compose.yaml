@@ -14,7 +14,7 @@ services:
 
   backend:
     build:
-      context: ../src/be/src
+      context: ../source/backend/backend_source
     env_file:
       - .env
     depends_on:
@@ -41,7 +41,7 @@ services:
       - "3000:80"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - ../src/fe/src:/usr/share/nginx/html:ro
+      - ../source/frontend/frontend_source:/usr/share/nginx/html:ro
 
 volumes:
   postgres_data:
