@@ -1,0 +1,125 @@
+openapi: 3.0.3
+info:
+  title: IKU Roverium Club Portal API
+  version: 1.0.0
+  description: REST API for the IKU Roverium public website and admin management dashboard.
+servers:
+  - url: http://localhost:3000/api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is healthy
+  /club:
+    get:
+      summary: Get club overview, mission, subteams, and social links
+      responses:
+        "200":
+          description: Club metadata
+  /auth/login:
+    post:
+      summary: Authenticate admin user and return JWT
+      responses:
+        "200":
+          description: Login successful
+        "401":
+          description: Invalid credentials
+  /auth/me:
+    get:
+      summary: Get current authenticated user
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Authenticated user payload
+  /posts:
+    get:
+      summary: List published news and blog posts
+      responses:
+        "200":
+          description: Array of posts
+    post:
+      summary: Create a new post (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201":
+          description: Post created
+  /posts/{id}:
+    delete:
+      summary: Delete a post (Admin)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+  /gallery:
+    get:
+      summary: List gallery items
+      responses:
+        "200":
+          description: Array of gallery items
+    post:
+      summary: Add a gallery item (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201":
+          description: Gallery item created
+  /sponsors:
+    get:
+      summary: List sponsors
+      responses:
+        "200":
+          description: Array of sponsors
+    post:
+      summary: Add a sponsor (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201":
+          description: Sponsor created
+  /applications:
+    post:
+      summary: Submit a student membership application (Public)
+      responses:
+        "201":
+          description: Application submitted
+    get:
+      summary: List all membership applications (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Array of applications
+  /applications/{id}:
+    patch:
+      summary: Update application status (pending / approved / rejected)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Updated application
+  /inquiries:
+    post:
+      summary: Submit a sponsorship or contact inquiry (Public)
+      responses:
+        "201":
+          description: Inquiry submitted
+    get:
+      summary: List all inquiries (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Array of inquiries

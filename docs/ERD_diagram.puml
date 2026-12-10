@@ -1,0 +1,74 @@
+@startuml
+entity users {
+  * id : SERIAL <<PK>>
+  --
+  * full_name : VARCHAR(120)
+  * email : VARCHAR(150) <<UNIQUE>>
+  * password_hash : TEXT
+  * role : VARCHAR(30)
+  created_at : TIMESTAMP
+}
+
+entity posts {
+  * id : SERIAL <<PK>>
+  --
+  * title : VARCHAR(200)
+  * slug : VARCHAR(220) <<UNIQUE>>
+  * category : VARCHAR(50)
+  * content : TEXT
+  cover_image_url : TEXT
+  author_id : INTEGER <<FK>>
+  * published : BOOLEAN
+  created_at : TIMESTAMP
+}
+
+entity gallery_items {
+  * id : SERIAL <<PK>>
+  --
+  * title : VARCHAR(150)
+  description : TEXT
+  * image_url : TEXT
+  * category : VARCHAR(50)
+  uploaded_by : INTEGER <<FK>>
+  created_at : TIMESTAMP
+}
+
+entity sponsors {
+  * id : SERIAL <<PK>>
+  --
+  * name : VARCHAR(150)
+  * tier : VARCHAR(30)
+  logo_url : TEXT
+  website_url : TEXT
+  description : TEXT
+}
+
+entity applications {
+  * id : SERIAL <<PK>>
+  --
+  * full_name : VARCHAR(120)
+  * email : VARCHAR(150)
+  * department : VARCHAR(120)
+  * subteam : VARCHAR(50)
+  * motivation : TEXT
+  * status : VARCHAR(20)
+  reviewed_by : INTEGER <<FK>>
+  created_at : TIMESTAMP
+}
+
+entity inquiries {
+  * id : SERIAL <<PK>>
+  --
+  organization_name : VARCHAR(150)
+  * contact_name : VARCHAR(120)
+  * email : VARCHAR(150)
+  * inquiry_type : VARCHAR(30)
+  * message : TEXT
+  * status : VARCHAR(20)
+  created_at : TIMESTAMP
+}
+
+users ||--o{ posts : authors
+users ||--o{ gallery_items : uploads
+users ||--o{ applications : reviews
+@enduml

@@ -77,6 +77,18 @@ flowchart LR
 The frontend and backend will run in separate Docker containers managed by Docker Compose, alongside an Nginx reverse proxy. Port `3000` on the developer's computer maps to Nginx, which sends website requests to the Vite frontend and `/api` requests to the backend. Team members can therefore open `http://localhost:3000` without installing Node.js on the host. Docker is the local runtime environment; it does not by itself determine where the public production website will be hosted.
 
 ## B. UI & UX
+The frontend is built with modular Vanilla HTML, CSS, and ES Modules (`source/frontend/frontend_source/`) using a responsive dark theme inspired by Mars exploration:
+- **Public pages:** `index.html` (club overview, subteams, news, gallery), `join.html` (membership application form), `sponsors.html` (sponsor showcase and inquiry form).
+- **Admin pages:** `login.html` (JWT authentication) and `dashboard.html` (application review, inquiry tracking, and post/sponsor management).
+- Shared navigation and footer components are rendered via `js/components/navbar.js`.
+
 ## C. Data Layer
+Persistent data is stored in **PostgreSQL 16**, initialized automatically via `docker/postgres/initdb/initdb.sql`. The database consists of six tables (`users`, `posts`, `gallery_items`, `sponsors`, `applications`, `inquiries`). Full schema details and relationships are documented in `docs/data_model.md` and `docs/ERD_diagram.puml`.
+
 ## D. API
+The Node.js/Express backend exposes a RESTful JSON API under `/api/*`, proxied through Nginx on port `3000`. Public endpoints serve club data, posts, gallery, sponsors, and accept form submissions; protected endpoints require a `Bearer <JWT>` header. Full endpoint specifications are documented in `docs/openapi.yaml`.
+
 ## E. Application Logic
+- **Authentication & Authorization:** Passwords are hashed with `bcryptjs` (`services/password.js`) and sessions use signed JWTs (`services/tokens.js`) verified by `middleware/auth.js`.
+- **Workflow State Management:** Membership applications start as `pending` and transition to `approved` or `rejected` by an admin. Inquiries transition from `new` to `contacted` or `closed`.
+- **Seeding:** On container startup, `seed.js` ensures a default admin account and initial announcement post exist without duplicating records.
